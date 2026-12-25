@@ -1,0 +1,4 @@
+Música: medley de "We Wish You a Merry Christmas", "Jingle Bells" e "Joy to the World" (domínio público), arranjo em audio-src/medley.py.
+Instrumentos: FluidR3 GM, de Frank Wen (licença MIT).
+Rena: game-icons.net (CC BY 3.0). Trenó: Font Awesome Free (CC BY 4.0).
+Fontes: Cinzel, Cinzel Decorative e Pinyon Script (SIL Open Font License, textos em fonts/).
