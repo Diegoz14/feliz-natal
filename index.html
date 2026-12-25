@@ -3,233 +3,302 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04061a">
 <title>Feliz Natal · Diego</title>
 <meta name="description" content="Feliz Natal!">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+<link rel="preload" href="fonts/cinzel-decorative-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pinyon-script.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Great Vibes";src:url(fonts/great-vibes.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{--gold:#f6d27a;--gold2:#ffefb8}
+@font-face{font-family:"Cinzel Decorative";src:url(fonts/cinzel-decorative-700.woff2) format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:"Cinzel";src:url(fonts/cinzel-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Pinyon Script";src:url(fonts/pinyon-script.woff2) format("woff2");font-display:block}
+
+:root{--gold:#f3cf7a;--gold-hi:#fff3c9;--gold-lo:#a8741f}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;overflow:hidden;background:#050816;color:#fff}
-body{font-family:"Cormorant Garamond",Georgia,serif;cursor:crosshair;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{height:100%;overflow:hidden;background:#04061a;color:#fff}
+body{font-family:"Cinzel",Georgia,serif;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+
+/* ===== céu: gradientes estáticos, animados só com transform/opacity ===== */
 .sky{position:fixed;inset:0;background:
-  radial-gradient(ellipse 120% 70% at 50% 110%,#123a5c 0%,transparent 60%),
-  radial-gradient(ellipse 80% 50% at 80% 0%,#2b1650 0%,transparent 60%),
-  linear-gradient(180deg,#030512 0%,#081430 55%,#0d2545 100%)}
-.aurora{position:fixed;inset:-20% -10% auto;height:70%;filter:blur(60px);opacity:.5;mix-blend-mode:screen;
-  background:conic-gradient(from 180deg at 50% 50%,transparent,#1de9b6 20%,transparent 35%,#7c4dff 55%,transparent 70%,#00b0ff 85%,transparent);
-  animation:aurora 18s ease-in-out infinite alternate}
-@keyframes aurora{0%{transform:translateX(-8%) rotate(-4deg) scaleY(.9)}100%{transform:translateX(8%) rotate(4deg) scaleY(1.15)}}
-.moon{position:fixed;top:9vh;right:9vw;width:min(16vw,110px);aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#fffdf0,#f4e9c4 55%,#d9c88f);
-  box-shadow:0 0 40px 10px rgba(255,240,190,.35),0 0 120px 40px rgba(255,240,190,.12);animation:float 8s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-10px)}}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-#stars{z-index:1}#fx{z-index:3}#snow{z-index:6;pointer-events:none}
-.hills{position:fixed;left:0;right:0;bottom:0;z-index:4;pointer-events:none}
-.hills svg{display:block;width:100%;height:clamp(90px,18vh,220px)}
-.lights{position:fixed;top:-6px;left:0;right:0;z-index:7;display:flex;justify-content:space-around;pointer-events:none}
-.lights::before{content:"";position:absolute;top:10px;left:0;right:0;height:22px;border-top:2px solid #1b2a22}
-.bulb{position:relative;margin-top:18px;width:12px;height:20px;border-radius:50% 50% 45% 45%;animation:glow 1.6s ease-in-out infinite}
-.bulb::before{content:"";position:absolute;top:-6px;left:2px;width:8px;height:7px;background:#2b3a30;border-radius:2px}
-.bulb:nth-child(4n+1){background:#ff3b5c;--c:#ff3b5c}
-.bulb:nth-child(4n+2){background:#ffd23f;--c:#ffd23f;animation-delay:.4s}
-.bulb:nth-child(4n+3){background:#3cf08a;--c:#3cf08a;animation-delay:.8s}
-.bulb:nth-child(4n+4){background:#4cc9ff;--c:#4cc9ff;animation-delay:1.2s}
-.bulb:nth-child(odd){margin-top:26px}
-@keyframes glow{0%,100%{box-shadow:0 0 6px 2px var(--c),0 0 22px 6px var(--c);opacity:1}50%{box-shadow:0 0 2px 0 var(--c);opacity:.35}}
-.stage{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 5vw 14vh;pointer-events:none}
-.star-top{font-size:clamp(2.4rem,7vw,4.5rem);color:var(--gold);filter:drop-shadow(0 0 18px rgba(255,215,120,.9));animation:pop 1.2s cubic-bezier(.2,1.6,.4,1) both, spin 8s 1.2s linear infinite}
+  radial-gradient(120% 60% at 50% 115%,#173d66 0%,rgba(23,61,102,0) 60%),
+  linear-gradient(180deg,#02030f 0%,#060b26 45%,#0b1a3d 100%)}
+.aur{position:fixed;border-radius:50%;opacity:0;will-change:transform,opacity;pointer-events:none}
+.aur.a1{width:120vmax;height:45vmax;left:-35vmax;top:-12vmax;background:radial-gradient(closest-side,rgba(40,255,190,.38),rgba(40,255,190,0));animation:in 3s .2s forwards,drift1 22s ease-in-out infinite alternate}
+.aur.a2{width:110vmax;height:40vmax;right:-40vmax;top:-6vmax;background:radial-gradient(closest-side,rgba(140,90,255,.40),rgba(140,90,255,0));animation:in 3s .6s forwards,drift2 26s ease-in-out infinite alternate}
+.aur.a3{width:90vmax;height:30vmax;left:10vmax;top:6vmax;background:radial-gradient(closest-side,rgba(0,170,255,.22),rgba(0,170,255,0));animation:in 3s 1s forwards,drift3 30s ease-in-out infinite alternate}
+@keyframes in{to{opacity:1}}
+@keyframes drift1{to{transform:translate3d(18vmax,4vmax,0) rotate(8deg) scale(1.15,1.3)}}
+@keyframes drift2{to{transform:translate3d(-22vmax,6vmax,0) rotate(-10deg) scale(1.2,.9)}}
+@keyframes drift3{to{transform:translate3d(-12vmax,-3vmax,0) scale(1.3,1.2)}}
+
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:3}
+
+/* ===== aura central ===== */
+.aura{position:fixed;left:50%;top:44%;width:min(150vmin,1100px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:2;pointer-events:none}
+.aura>*{position:absolute;inset:0;border-radius:50%;will-change:transform,opacity}
+.halo{background:radial-gradient(closest-side,rgba(255,226,150,.42),rgba(255,180,90,.18) 38%,rgba(255,120,160,.07) 62%,rgba(255,120,160,0) 100%);opacity:0;animation:in 2.5s .3s forwards,breathe 6s 2.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.75}}
+.rays{inset:6%;opacity:0;
+  background:repeating-conic-gradient(from 0deg,rgba(255,230,170,.16) 0deg 3deg,rgba(255,230,170,0) 3deg 15deg);
+  -webkit-mask:radial-gradient(closest-side,#000 10%,rgba(0,0,0,.6) 40%,transparent 72%);mask:radial-gradient(closest-side,#000 10%,rgba(0,0,0,.6) 40%,transparent 72%);
+  animation:in 3s 1s forwards,spin 90s linear infinite}
+.rays.r2{inset:14%;background:repeating-conic-gradient(from 7deg,rgba(255,170,210,.12) 0deg 2deg,rgba(255,170,210,0) 2deg 11deg);animation:in 3s 1.4s forwards,spin 140s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pop{from{opacity:0;transform:scale(0)}}
-h1{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.05;margin:.05em 0 .1em;
-  font-size:clamp(4.2rem,17vw,12rem);display:flex;flex-wrap:wrap;justify-content:center;gap:0 .25em}
-h1 .w{display:inline-flex}
-h1 .ch{display:inline-block;opacity:0;
-  background:linear-gradient(100deg,#b8860b 0%,var(--gold) 25%,#fff8dc 45%,var(--gold) 60%,#c9952b 80%,var(--gold2) 100%);
-  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 14px rgba(255,210,110,.55)) drop-shadow(0 4px 2px rgba(0,0,0,.5));
-  animation:letter .9s cubic-bezier(.2,1.4,.4,1) forwards, shine 5s linear infinite, bob 3.5s ease-in-out infinite;
-  padding:.1em .18em;margin:-.1em -.12em}
-@keyframes letter{from{opacity:0;transform:translateY(60px) rotate(-20deg) scale(.4)}to{opacity:1;transform:none}}
-@keyframes shine{to{background-position:-300% 0}}
-@keyframes bob{50%{translate:0 -6px}}
-.sub{font-size:clamp(.95rem,3.2vw,1.5rem);letter-spacing:.35em;text-transform:uppercase;color:#dfe9ff;opacity:0;animation:fade 1.6s 2.2s forwards;text-shadow:0 0 12px rgba(160,200,255,.6)}
-.sub::before,.sub::after{content:"✦";color:var(--gold);margin:0 .7em;font-size:.8em}
-.name{margin-top:clamp(18px,4vh,40px);font-family:"Great Vibes",cursive;font-size:clamp(2.8rem,10vw,5.5rem);color:#fff;opacity:0;
-  text-shadow:0 0 10px #fff,0 0 24px #ff3b5c,0 0 48px #ff3b5c,0 0 80px #e63946;animation:fade 1.8s 3.2s forwards,neon 3s 5s ease-in-out infinite}
-@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes neon{50%{text-shadow:0 0 6px #fff,0 0 14px #ff3b5c,0 0 26px #ff3b5c,0 0 40px #e63946}}
-.hint{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;z-index:8;text-align:center;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(20,40,70,.7);opacity:0;animation:fade 1s 5s forwards;pointer-events:none}
-.tree{position:fixed;bottom:3vh;z-index:5;width:clamp(70px,13vw,170px);pointer-events:none;filter:drop-shadow(0 0 20px rgba(80,255,170,.15))}
-.tree.l{left:3vw}.tree.r{right:3vw;width:clamp(55px,10vw,130px)}
-.tree .orn{animation:twinkle 1.8s ease-in-out infinite}
-.tree .orn:nth-of-type(2n){animation-delay:.6s}.tree .orn:nth-of-type(3n){animation-delay:1.2s}
-@keyframes twinkle{50%{opacity:.3}}
-.music{position:fixed;top:max(56px,env(safe-area-inset-top));left:14px;z-index:9;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);backdrop-filter:blur(8px);color:#fff;font-size:1.2rem;cursor:pointer}
-.music.on{box-shadow:0 0 18px rgba(255,210,110,.6);border-color:var(--gold)}
-@media (max-width:600px){h1{font-size:25vw;line-height:1.1}.name{font-size:15vw}.sub{letter-spacing:.25em}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+.ring{inset:30%;border:1.5px solid rgba(255,225,160,.55);box-shadow:0 0 24px rgba(255,210,120,.45),inset 0 0 24px rgba(255,210,120,.3);opacity:0;animation:ripple 5s 3s cubic-bezier(.2,.6,.3,1) infinite}
+.ring.d2{animation-delay:4.66s}.ring.d3{animation-delay:6.33s}
+@keyframes ripple{0%{transform:scale(.55);opacity:0}15%{opacity:.9}100%{transform:scale(1.55);opacity:0}}
+.orbit{inset:22%;animation:spin 24s linear infinite}
+.orbit.o2{inset:12%;animation:spin 38s linear infinite reverse}
+.orbit i{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffe6a8 35%,rgba(255,200,110,0) 70%);box-shadow:0 0 12px 3px rgba(255,210,130,.7);opacity:0;animation:in 2s 2.5s forwards}
+.orbit i:nth-child(1){left:50%;top:0}.orbit i:nth-child(2){left:100%;top:50%;transform:scale(.6)}
+.orbit i:nth-child(3){left:50%;top:100%;transform:scale(.8)}.orbit i:nth-child(4){left:0;top:50%;transform:scale(.5)}
+.orbit i:nth-child(5){left:85%;top:15%;transform:scale(.45)}.orbit i:nth-child(6){left:15%;top:85%;transform:scale(.7)}
+
+/* ===== luzinhas: brilho animado só com opacity ===== */
+.lights{position:fixed;top:0;left:0;right:0;height:60px;z-index:6;pointer-events:none}
+.lights svg.wire{position:absolute;inset:0;width:100%;height:60px}
+.bulb{position:absolute;top:0;width:10px;height:16px;margin-left:-5px;border-radius:50% 50% 45% 45%;background:var(--c)}
+.bulb::before{content:"";position:absolute;top:-5px;left:2px;width:6px;height:6px;border-radius:1px;background:#1a2620}
+.bulb::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.75;will-change:opacity;animation:blink 2.4s ease-in-out infinite;animation-delay:inherit}
+@keyframes blink{50%{opacity:.08}}
+
+/* ===== neve no chão ===== */
+.hills{position:fixed;left:0;right:0;bottom:0;z-index:4;pointer-events:none}
+.hills svg{display:block;width:100%;height:clamp(80px,16vh,200px)}
+
+/* ===== texto ===== */
+.stage{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 4vw 12vh;pointer-events:none}
+.eyebrow{font-size:clamp(.7rem,1.9vw,.95rem);letter-spacing:.6em;color:#f7e6bd;opacity:0;margin-bottom:clamp(8px,2vh,18px);padding-left:.6em;animation:rise 1.4s .4s cubic-bezier(.2,.8,.2,1) forwards}
+.eyebrow b{color:var(--gold);font-weight:400}
+.title{position:relative;line-height:1}
+.title h1,.title .glow{font-family:"Cinzel Decorative",serif;font-weight:700;font-size:clamp(3rem,11.5vw,9.5rem);letter-spacing:.02em;white-space:nowrap}
+.title h1{position:relative;
+  background:linear-gradient(115deg,var(--gold-lo) 0%,var(--gold) 22%,var(--gold-hi) 32%,var(--gold) 42%,#d9a441 60%,var(--gold) 76%,var(--gold-hi) 84%,var(--gold) 92%);
+  background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:0;animation:reveal 2.2s .7s cubic-bezier(.2,.8,.2,1) forwards, shimmer 7s 3s ease-in-out infinite}
+.title .glow{position:absolute;inset:0;color:#ffcf73;filter:blur(18px);opacity:0;will-change:opacity;animation:glowin 2s 1.6s forwards,glowpulse 6s 3.6s ease-in-out infinite;z-index:-1}
+@keyframes reveal{0%{opacity:0;transform:translateY(30px) scale(.92);letter-spacing:.25em}100%{opacity:1;transform:none;letter-spacing:.02em}}
+@keyframes shimmer{0%,55%{background-position:100% 0}100%{background-position:-150% 0}}
+@keyframes glowin{to{opacity:.55}}
+@keyframes glowpulse{0%,100%{opacity:.55}50%{opacity:.25}}
+.divider{display:flex;align-items:center;gap:14px;margin:clamp(10px,2.4vh,22px) 0;opacity:0;animation:rise 1.4s 2.2s forwards}
+.divider span{width:clamp(50px,14vw,140px);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.divider span:last-child{transform:scaleX(-1)}
+.divider svg{width:18px;height:18px}
+.name{position:relative;width:min(80vw,520px);height:clamp(90px,20vw,170px)}
+.name svg{position:relative;width:100%;height:100%;overflow:visible}
+.name text{font-family:"Pinyon Script",cursive;font-size:150px;fill:#fff;fill-opacity:0;stroke:#ffe9c7;stroke-width:1.4;stroke-dasharray:1400;stroke-dashoffset:1400}
+.name.go text{animation:draw 3.2s .1s cubic-bezier(.45,.05,.3,1) forwards,fillin 1.6s 2.6s forwards}
+.name .nglow{position:absolute;left:50%;top:55%;width:120%;height:140%;margin:-70% 0 0 -60%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,122,162,.35),rgba(255,122,162,0));opacity:0;will-change:opacity,transform}
+.name.go .nglow{animation:in 2s 2.4s forwards,breathe 4.5s 4.4s ease-in-out infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fillin{to{fill-opacity:1;stroke-opacity:.25}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ===== controles ===== */
+.music{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:10px;
+  padding:11px 20px 11px 16px;border-radius:99px;border:1px solid rgba(255,225,160,.35);background:rgba(10,14,40,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:#fbeccc;font:500 .78rem "Cinzel",serif;letter-spacing:.18em;cursor:pointer;opacity:0;animation:rise2 1s 4.5s forwards}
+@keyframes rise2{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.music:hover{border-color:var(--gold)}
+.eq{display:flex;align-items:flex-end;gap:2px;height:14px}
+.eq i{width:3px;height:4px;background:var(--gold);border-radius:2px}
+.music.on .eq i{animation:eq .9s ease-in-out infinite}
+.music.on .eq i:nth-child(2){animation-delay:.2s}.music.on .eq i:nth-child(3){animation-delay:.45s}.music.on .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{50%{height:14px}}
+.hint{position:fixed;left:0;right:0;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 54px);z-index:8;text-align:center;font-size:.68rem;letter-spacing:.3em;color:rgba(255,255,255,.7);text-shadow:0 1px 6px rgba(0,0,30,.9);opacity:0;animation:rise 1s 5s forwards;pointer-events:none}
+
+@media (max-width:600px){.aura{top:42%;width:170vmin}.title h1,.title .glow{font-size:min(19vw,6.5rem);line-height:1.05}.title h1>span,.title .glow>span{display:block}}
+@media (max-height:500px){.stage{padding-bottom:4vh}.name{height:80px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
 <div class="sky"></div>
-<div class="aurora"></div>
-<div class="moon"></div>
-<canvas id="stars"></canvas>
-<canvas id="fx"></canvas>
-<div class="lights" id="lights"></div>
+<div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div>
 
-<svg class="tree l" viewBox="0 0 100 140" aria-hidden="true">
-  <polygon points="50,4 52.5,11 60,11 54,15.5 56.5,23 50,18.5 43.5,23 46,15.5 40,11 47.5,11" fill="#f6d27a"/>
-  <polygon points="50,18 78,58 62,58 88,96 66,96 96,128 4,128 34,96 12,96 38,58 22,58" fill="#1e7a52"/>
-  <polygon points="50,18 78,58 62,58 88,96 66,96 96,128 50,128" fill="#16613f"/>
-  <rect x="44" y="128" width="12" height="10" fill="#5b3a1e"/>
-  <circle class="orn" cx="44" cy="48" r="3.2" fill="#ff3b5c"/><circle class="orn" cx="58" cy="62" r="3.2" fill="#ffd23f"/>
-  <circle class="orn" cx="38" cy="80" r="3.2" fill="#4cc9ff"/><circle class="orn" cx="62" cy="88" r="3.2" fill="#ff3b5c"/>
-  <circle class="orn" cx="30" cy="112" r="3.2" fill="#ffd23f"/><circle class="orn" cx="52" cy="106" r="3.2" fill="#3cf08a"/>
-  <circle class="orn" cx="74" cy="118" r="3.2" fill="#4cc9ff"/><circle class="orn" cx="50" cy="38" r="2.6" fill="#fff"/>
-</svg>
-<svg class="tree r" viewBox="0 0 100 140" aria-hidden="true">
-  <polygon points="50,18 78,58 62,58 88,96 66,96 96,128 4,128 34,96 12,96 38,58 22,58" fill="#1e7a52"/>
-  <polygon points="50,18 78,58 62,58 88,96 66,96 96,128 50,128" fill="#16613f"/>
-  <rect x="44" y="128" width="12" height="10" fill="#5b3a1e"/>
-  <circle class="orn" cx="46" cy="50" r="3.2" fill="#ffd23f"/><circle class="orn" cx="60" cy="74" r="3.2" fill="#ff3b5c"/>
-  <circle class="orn" cx="36" cy="92" r="3.2" fill="#3cf08a"/><circle class="orn" cx="58" cy="112" r="3.2" fill="#4cc9ff"/>
-  <circle class="orn" cx="28" cy="118" r="3.2" fill="#ff3b5c"/>
-</svg>
+<div class="aura" aria-hidden="true">
+  <div class="halo"></div>
+  <div class="rays"></div><div class="rays r2"></div>
+  <div class="ring"></div><div class="ring d2"></div><div class="ring d3"></div>
+  <div class="orbit"><i></i><i></i><i></i><i></i></div>
+  <div class="orbit o2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<canvas id="c"></canvas>
+
+<div class="lights" id="lights" aria-hidden="true"></div>
 
 <div class="hills" aria-hidden="true">
-  <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
-    <path d="M0 100 Q 180 30 360 80 T 720 70 T 1080 80 T 1440 50 V220 H0Z" fill="#cfe0f5" opacity=".55"/>
-    <path d="M0 140 Q 240 90 480 130 T 960 120 T 1440 110 V220 H0Z" fill="#eef5ff"/>
+  <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+    <defs><linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8ff"/><stop offset="1" stop-color="#c9d8f0"/></linearGradient></defs>
+    <path d="M0 95 Q 200 35 420 80 T 840 70 T 1200 78 T 1440 55 V200 H0Z" fill="#9fb6da" opacity=".35"/>
+    <path d="M0 135 Q 260 85 520 125 T 1000 115 T 1440 105 V200 H0Z" fill="url(#sn)"/>
   </svg>
 </div>
 
 <main class="stage">
-  <div class="star-top">★</div>
-  <h1 id="title" aria-label="Feliz Natal"></h1>
-  <p class="sub">Paz · Amor · Alegria</p>
-  <p class="name">Diego</p>
+  <p class="eyebrow">✦ <b>25</b> · Dezembro ✦</p>
+  <div class="title">
+    <span class="glow" aria-hidden="true"><span>Feliz</span> <span>Natal</span></span>
+    <h1><span>Feliz</span> <span>Natal</span></h1>
+  </div>
+  <div class="divider" aria-hidden="true"><span></span>
+    <svg viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#f3cf7a"/></svg>
+  <span></span></div>
+  <div class="name" id="name">
+    <div class="nglow"></div>
+    <svg viewBox="0 0 520 170" aria-label="Diego"><text x="260" y="118" text-anchor="middle">Diego</text></svg>
+  </div>
 </main>
 
-<canvas id="snow"></canvas>
-<button class="music" id="music" aria-label="Tocar música">♪</button>
-<div class="hint">toque na tela para soltar fogos ✨</div>
+<p class="hint">toque na tela para soltar fogos</p>
+<button class="music" id="music" aria-label="Tocar música"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="mlabel">Tocar música</span></button>
+<audio id="audio" src="noite-feliz.mp3" preload="auto" loop></audio>
 
 <script>
+// ---------- luzinhas ----------
 (() => {
-  const h = document.getElementById('title'); let i = 0;
-  'Feliz Natal'.split(' ').forEach(word => {
-    const w = document.createElement('span'); w.className = 'w';
-    [...word].forEach(c => {
-      const s = document.createElement('span'); s.className = 'ch'; s.textContent = c;
-      s.style.animationDelay = `${.3 + i*.12}s, ${i*.15}s, ${i*.2}s`; i++; w.appendChild(s);
-    });
-    h.appendChild(w);
-  });
-  const el = document.getElementById('lights');
-  const n = Math.max(10, Math.round(innerWidth / 42));
-  for (let k = 0; k < n; k++) { const b = document.createElement('span'); b.className = 'bulb'; el.appendChild(b); }
+  const el = document.getElementById('lights'), W = innerWidth, n = Math.max(9, Math.round(W / 56));
+  const cols = ['#ff4d6d','#ffd23f','#39f29b','#4cc9ff','#ff9de2'];
+  let path = 'M0 8', pts = [];
+  for (let i = 0; i <= n; i++) { const x = (i + .5) * W / (n + 1), y = 22 + (i % 2 ? 10 : 0); pts.push([x, y]); }
+  pts.forEach(([x,y],i) => { const px = i ? pts[i-1][0] : 0; path += ` Q ${(px+x)/2} ${y+10} ${x} ${y}`; });
+  el.innerHTML = `<svg class="wire" viewBox="0 0 ${W} 60" preserveAspectRatio="none"><path d="${path} Q ${W-10} 30 ${W} 8" fill="none" stroke="#1c2b24" stroke-width="2"/></svg>` +
+    pts.map(([x,y],i) => `<span class="bulb" style="left:${x}px;top:${y}px;--c:${cols[i%cols.length]};animation-delay:${(i%5)*-.48}s"></span>`).join('');
 })();
 
-const DPR = Math.min(devicePixelRatio || 1, 2);
-function fit(c){ c.width = innerWidth*DPR; c.height = innerHeight*DPR; const x=c.getContext('2d'); x.setTransform(DPR,0,0,DPR,0,0); return x; }
+// ---------- "Diego" escrito à mão quando a fonte carregar ----------
+document.fonts.ready.then(() => setTimeout(() => document.getElementById('name').classList.add('go'), 2300));
+
+// ---------- um canvas só: estrelas, neve e fogos (sprites pré-renderizados) ----------
+const cv = document.getElementById('c'), cx = cv.getContext('2d');
+const mobile = matchMedia('(pointer:coarse)').matches || innerWidth < 700;
+let DPR = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75), W, H, quality = 1;
 const rand = (a,b) => a + Math.random()*(b-a);
 
-const sc = document.getElementById('stars'); let sx = fit(sc);
-let stars = [], shooting = [];
-function makeStars(){ stars = Array.from({length: Math.round(innerWidth*innerHeight/3500)}, () => ({x:rand(0,innerWidth), y:rand(0,innerHeight*.75), r:rand(.3,1.5), p:rand(0,6.28), s:rand(.01,.04)})); }
-makeStars();
-
-const nc = document.getElementById('snow'); let nx = fit(nc);
-let flakes = [];
-function newFlake(any){ const z = rand(.3,1); return {x:rand(0,innerWidth), y:any?rand(0,innerHeight):-10, r:z*3.2, vy:z*rand(.6,1.4), sw:rand(0,6.28), sws:rand(.005,.02), a:z*.9}; }
-function makeSnow(){ flakes = Array.from({length: Math.min(260, Math.round(innerWidth/5))}, () => newFlake(true)); }
-makeSnow();
-let wind = 0, targetWind = 0;
-addEventListener('pointermove', e => { targetWind = (e.clientX/innerWidth - .5) * 2.2; });
-
-const fc = document.getElementById('fx'); let fx = fit(fc);
-const rockets = [], sparks = [];
-const PALETTE = ['#ff3b5c','#ffd23f','#3cf08a','#4cc9ff','#f6d27a','#ff8ad8','#ffffff'];
-const pick = () => PALETTE[Math.floor(Math.random()*PALETTE.length)];
-function launch(tx, ty){
-  const x = tx ?? rand(innerWidth*.15, innerWidth*.85);
-  rockets.push({x, y:innerHeight, tx: tx ?? x+rand(-30,30), ty: ty ?? rand(innerHeight*.1, innerHeight*.38), c:pick(), t:0});
+function sprite(color, size, core = .25) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d'), r = size/2, gr = g.createRadialGradient(r,r,0,r,r,r);
+  gr.addColorStop(0, '#fff'); gr.addColorStop(core, color); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0,0,size,size); return c;
 }
-function explode(x,y,c){
-  const n = Math.round(rand(70,120)), c2 = pick(), heart = Math.random()<.2;
-  for (let i=0;i<n;i++){
+const PAL = ['#ff4d6d','#ffd23f','#39f29b','#4cc9ff','#f3cf7a','#ff9de2','#c39bff'];
+const SPR = Object.fromEntries(PAL.map(c => [c, sprite(c, 32)]));
+const GOLD = sprite('#ffcf7a', 24, .3);
+const FLAKE = sprite('rgba(255,255,255,.9)', 24, .35);
+const STAR = sprite('rgba(200,220,255,.9)', 16, .2);
+
+let stars = [], flakes = [], sparks = [], rockets = [], shooting = [];
+function flake(any) { const z = rand(.25, 1); return { x: rand(0,W), y: any ? rand(-H*.1,H) : -12, s: 3 + z*9, vy: 16 + z*38, ph: rand(0,6.28), sw: rand(.4,1.2), a: .35 + z*.6 }; }
+function resize() {
+  W = innerWidth; H = innerHeight;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const area = W * H;
+  stars = Array.from({ length: Math.round(Math.min(260, area / 5200) * quality) }, () => ({ x: rand(0,W), y: rand(0,H*.72), s: rand(2,7), p: rand(0,6.28), v: rand(.6,2) }));
+  flakes = Array.from({ length: Math.round(Math.min(170, Math.max(60, area / 9000)) * quality) }, () => flake(true));
+}
+resize();
+addEventListener('resize', () => { clearTimeout(resize.t); resize.t = setTimeout(resize, 150); });
+
+let wind = 0, windT = 0;
+addEventListener('pointermove', e => { windT = (e.clientX / W - .5) * 50; }, { passive: true });
+
+function launch(tx, ty) {
+  const x0 = tx != null ? tx + rand(-40,40) : rand(W*.12, W*.88);
+  rockets.push({ x0, tx: tx ?? x0 + rand(-60,60), ty: ty ?? rand(H*.1, H*.36), t: 0, dur: rand(.9,1.3), c: PAL[(Math.random()*PAL.length)|0] });
+}
+function explode(x, y, c) {
+  if (sparks.length > (mobile ? 520 : 1000)) return;
+  const kind = Math.random(), n = Math.round((mobile ? 60 : 95) * quality * rand(.8,1.25)), c2 = PAL[(Math.random()*PAL.length)|0];
+  for (let i = 0; i < n; i++) {
     let vx, vy;
-    if (heart){ const t = i/n*6.283; vx = 16*Math.sin(t)**3*.28; vy = -(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*.28; }
-    else { const a = rand(0,6.283), sp = rand(1,6.5); vx = Math.cos(a)*sp; vy = Math.sin(a)*sp; }
-    sparks.push({x,y,vx,vy,life:1,decay:rand(.008,.018),c:i%3?c:c2,r:rand(1.2,2.4),tw:Math.random()<.3});
+    if (kind < .2) {            // coração
+      const t = i / n * 6.283; vx = 16*Math.sin(t)**3 * 9; vy = -(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)) * 9;
+    } else if (kind < .4) {     // anel
+      const a = i / n * 6.283; vx = Math.cos(a)*230; vy = Math.sin(a)*230;
+    } else {                    // peônia
+      const a = rand(0,6.283), sp = Math.sqrt(Math.random()) * 300; vx = Math.cos(a)*sp; vy = Math.sin(a)*sp;
+    }
+    sparks.push({ x, y, px: x, py: y, vx, vy, life: 1, d: rand(.45,.75), spr: SPR[i % 4 ? c : c2], s: rand(9,15), tw: Math.random() < .35 });
   }
 }
-addEventListener('pointerdown', e => { if (e.target.closest('button')) return; launch(e.clientX, e.clientY); chime(); });
 
-let last = performance.now(), nextAuto = 900;
-function frame(t){
-  const dt = Math.min(50, t-last); last = t;
-  sx.clearRect(0,0,innerWidth,innerHeight);
-  for (const s of stars){ s.p += s.s; sx.fillStyle = `rgba(255,255,255,${.35 + .65*Math.abs(Math.sin(s.p))})`; sx.beginPath(); sx.arc(s.x,s.y,s.r,0,6.283); sx.fill(); }
-  if (Math.random() < .006) shooting.push({x:rand(0,innerWidth*.7), y:rand(0,innerHeight*.35), l:rand(80,160), v:rand(9,14), life:1});
-  for (let i=shooting.length-1;i>=0;i--){ const s = shooting[i]; s.x += s.v; s.y += s.v*.45; s.life -= .02;
-    const g = sx.createLinearGradient(s.x,s.y,s.x-s.l,s.y-s.l*.45); g.addColorStop(0,`rgba(255,255,255,${Math.max(0,s.life)})`); g.addColorStop(1,'rgba(255,255,255,0)');
-    sx.strokeStyle = g; sx.lineWidth = 2; sx.beginPath(); sx.moveTo(s.x,s.y); sx.lineTo(s.x-s.l,s.y-s.l*.45); sx.stroke();
-    if (s.life<=0) shooting.splice(i,1); }
+addEventListener('pointerdown', e => { if (e.target.closest('button')) return; launch(e.clientX, e.clientY); startMusic(); });
 
-  fx.globalCompositeOperation = 'destination-out'; fx.fillStyle = 'rgba(0,0,0,.18)'; fx.fillRect(0,0,innerWidth,innerHeight);
-  fx.globalCompositeOperation = 'lighter';
-  if ((nextAuto -= dt) <= 0){ launch(); if (Math.random()<.35) setTimeout(() => launch(), 220); nextAuto = rand(900, 2200); }
-  for (let i=rockets.length-1;i>=0;i--){ const r = rockets[i]; r.t += .022; const k = 1-(1-Math.min(r.t,1))**3;
-    const x = r.x + (r.tx-r.x)*k, y = innerHeight + (r.ty-innerHeight)*k;
-    fx.fillStyle = r.c; fx.beginPath(); fx.arc(x,y,2.4,0,6.283); fx.fill();
-    for (let j=0;j<3;j++) sparks.push({x, y:y+rand(0,6), vx:rand(-.4,.4), vy:rand(.5,1.5), life:.6, decay:.04, c:'#ffcf7a', r:1.1});
-    if (r.t >= 1){ explode(x,y,r.c); rockets.splice(i,1); } }
-  for (let i=sparks.length-1;i>=0;i--){ const p = sparks[i]; p.vx *= .985; p.vy = p.vy*.985 + .045; p.x += p.vx; p.y += p.vy; p.life -= p.decay;
-    if (p.life<=0){ sparks.splice(i,1); continue; }
-    fx.globalAlpha = p.tw ? p.life*(.4+.6*Math.random()) : p.life; fx.fillStyle = p.c; fx.beginPath(); fx.arc(p.x,p.y,p.r,0,6.283); fx.fill(); }
-  fx.globalAlpha = 1;
+let last = performance.now(), auto = 1.2, ft = 0, fc = 0;
+function frame(now) {
+  let dt = (now - last) / 1000; last = now;
+  if (dt > .1) dt = .1;
+  // qualidade adaptativa: se o aparelho ficar lento, reduz resolução e partículas
+  ft += dt; fc++;
+  if (fc === 90) { if (ft / fc > 1/40 && quality > .6) { quality = .55; DPR = 1; resize(); } ft = 0; fc = 0; }
 
-  wind += (targetWind - wind)*.02;
-  nx.clearRect(0,0,innerWidth,innerHeight);
-  for (const f of flakes){ f.sw += f.sws; f.y += f.vy; f.x += Math.sin(f.sw)*.6 + wind*f.vy;
-    if (f.y > innerHeight+10) Object.assign(f, newFlake(false));
-    if (f.x > innerWidth+10) f.x = -10; else if (f.x < -10) f.x = innerWidth+10;
-    nx.fillStyle = `rgba(255,255,255,${f.a})`; nx.beginPath(); nx.arc(f.x,f.y,f.r,0,6.283); nx.fill(); }
+  cx.clearRect(0, 0, W, H);
+  cx.globalCompositeOperation = 'lighter';
+
+  for (const s of stars) { s.p += s.v * dt; cx.globalAlpha = .25 + .75 * Math.abs(Math.sin(s.p)); cx.drawImage(STAR, s.x - s.s/2, s.y - s.s/2, s.s, s.s); }
+
+  if (Math.random() < dt * .25) shooting.push({ x: rand(0,W*.7), y: rand(0,H*.3), v: rand(700,1000), l: 0 });
+  cx.lineCap = 'round'; cx.strokeStyle = '#dfe9ff'; cx.lineWidth = 1.6;
+  for (let i = shooting.length - 1; i >= 0; i--) {
+    const s = shooting[i]; s.l += dt; const k = s.l / .9, hx = s.x + s.v * s.l, hy = s.y + s.v * .42 * s.l;
+    cx.globalAlpha = Math.max(0, 1 - k) * .9;
+    cx.beginPath(); cx.moveTo(hx, hy); cx.lineTo(hx - 120, hy - 50); cx.stroke();
+    cx.drawImage(STAR, hx - 6, hy - 6, 12, 12);
+    if (k >= 1) shooting.splice(i, 1);
+  }
+
+  if ((auto -= dt) <= 0) { launch(); if (Math.random() < .35) setTimeout(launch, 260); auto = rand(1.1, 2.4); }
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i]; r.t += dt / r.dur; const k = 1 - (1 - Math.min(r.t, 1)) ** 3;
+    const x = r.x0 + (r.tx - r.x0) * k, y = (H + 10) + (r.ty - H - 10) * k;
+    cx.globalAlpha = 1; cx.drawImage(GOLD, x - 7, y - 7, 14, 14);
+    for (let j = 1; j <= 5; j++) { cx.globalAlpha = .5 - j*.09; cx.drawImage(GOLD, x - 5, y - 5 + j*7, 10, 10); }
+    if (r.t >= 1) { explode(x, y, r.c); rockets.splice(i, 1); }
+  }
+  const drag = Math.pow(.32, dt), g = 140 * dt;
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const p = sparks[i];
+    p.px = p.x; p.py = p.y;
+    p.vx *= drag; p.vy = p.vy * drag + g; p.x += p.vx * dt; p.y += p.vy * dt;
+    p.life -= dt * p.d;
+    if (p.life <= 0) { sparks.splice(i, 1); continue; }
+    const a = p.tw ? p.life * (.55 + .45 * Math.sin(now * .03 + i)) : p.life, s = p.s * (.5 + p.life * .6);
+    cx.globalAlpha = a * .45; cx.drawImage(p.spr, (p.x + p.px)/2 - s/2, (p.y + p.py)/2 - s/2, s, s);
+    cx.globalAlpha = a; cx.drawImage(p.spr, p.x - s/2, p.y - s/2, s, s);
+  }
+
+  cx.globalCompositeOperation = 'source-over';
+  wind += (windT - wind) * Math.min(1, dt * 1.5);
+  for (const f of flakes) {
+    f.ph += dt * f.sw; f.y += f.vy * dt; f.x += (Math.sin(f.ph) * 14 + wind * (f.vy / 40)) * dt;
+    if (f.y > H + 12) Object.assign(f, flake(false));
+    if (f.x > W + 12) f.x = -12; else if (f.x < -12) f.x = W + 12;
+    cx.globalAlpha = f.a; cx.drawImage(FLAKE, f.x - f.s/2, f.y - f.s/2, f.s, f.s);
+  }
+  cx.globalAlpha = 1;
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-addEventListener('resize', () => { sx = fit(sc); fx = fit(fc); nx = fit(nc); makeStars(); makeSnow(); });
 
-// Música: Jingle Bells (domínio público) sintetizada no navegador, sem arquivos
-let ac = null, playing = false, loopTimer = null;
-function ctx(){ if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; }
-function bell(freq, when, dur=.5, vol=.18){
-  const a = ctx(), o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(), g2 = a.createGain();
-  o.type = 'sine'; o2.type = 'triangle'; o.frequency.value = freq; o2.frequency.value = freq*2; g2.gain.value = .25;
-  g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(vol, when+.01); g.gain.exponentialRampToValueAtTime(.0008, when+dur);
-  o2.connect(g2).connect(g); o.connect(g).connect(a.destination);
-  o.start(when); o2.start(when); o.stop(when+dur+.05); o2.stop(when+dur+.05);
+// ---------- música: "Noite Feliz" (domínio público), arranjo próprio ----------
+const audio = document.getElementById('audio'), btn = document.getElementById('music'), lbl = document.getElementById('mlabel');
+let fadeT;
+function fadeTo(v, ms, done) {
+  clearInterval(fadeT); const from = audio.volume, t0 = performance.now();
+  fadeT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); audio.volume = from + (v - from) * k; if (k === 1) { clearInterval(fadeT); done && done(); } }, 40);
 }
-function chime(){ if (playing) bell(rand(900,1600), ctx().currentTime, .6, .06); }
-const N = {C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
-const SONG = [['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],
-  ['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['E5',1],['D5',1],['D5',1],['E5',1],['D5',2],['G5',2],
-  ['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],
-  ['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['G5',1],['G5',1],['F5',1],['D5',1],['C5',4]];
-function playSong(){
-  const a = ctx(), beat = .27; let t = a.currentTime + .1;
-  for (const [n,d] of SONG){ bell(N[n], t, Math.max(.35, d*beat*1.4)); t += d*beat; }
-  loopTimer = setTimeout(() => { if (playing) playSong(); }, (t - a.currentTime + 1)*1000);
+function startMusic() {
+  if (!audio.paused) return;
+  audio.volume = 0;
+  audio.play().then(() => { btn.classList.add('on'); lbl.textContent = 'Pausar música'; fadeTo(.9, 1500); }).catch(() => {});
 }
-document.getElementById('music').addEventListener('click', e => {
-  playing = !playing; e.currentTarget.classList.toggle('on', playing);
-  if (playing) playSong(); else { clearTimeout(loopTimer); if (ac) { ac.close(); ac = null; } }
+btn.addEventListener('click', () => {
+  if (audio.paused) startMusic();
+  else fadeTo(0, 500, () => { audio.pause(); btn.classList.remove('on'); lbl.textContent = 'Tocar música'; });
 });
 </script>
 </body>
